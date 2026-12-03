@@ -77,3 +77,33 @@ Alle 20 gelieferten Dateien liegen unter `data/research-v02/`. Zur fachlichen Na
 **Quellenstatus:** Kein Suchpreis ist automatisch eine bestätigte Buchung. Keine Zugzeit ist automatisch für 2027 buchbar. Kostenlose/Null-Euro-Angaben werden nicht aus fehlenden Preisen abgeleitet. Die vierköpfige `swiss_lakes`-Reise verwendet bewusst nicht die Interessen- und Unterkunftsziele der Interrail-Dreiergruppe.
 
 **Validierung:** `python3 data/research-v02/validate_subset.py` prüft den gelieferten Datensatz. `npm run test:portable` umfasst die neuen Recherche-/Scope-Tests; `node test/portable-browser.mjs` überprüft die Nutzung im Browser. Beide laufen automatisiert über GitHub Actions auf dem separaten Forschungs-Branch. Für die vollständige bestehende Tripsy-/Kartenabnahme die originalen lokalen `data/tripsy-*.json`-Dateien auf dem Rechner bereithalten und die alten `npm test`/`npm run test:browser`-Suiten zusätzlich ausführen.
+
+## Provider-Prüfungen, 2027-Verkaufsfenster und neue Preis-Snapshots
+
+Der Branch `feature/v7-verification-sources-2027` ergänzt die im Research-v0.2-Paket enthaltenen Referenzen um **nachprüfbare Schritte**. `NEXT_CHECKS_2027.md` erklärt, welche Anbieterinformationen zum 12.11.2026 tatsächlich vorliegen und was für August/September 2027 noch nicht veröffentlicht bzw. nicht unabhängig geprüft ist.
+
+Unter **Bahn & Interrail** stehen neben jeder ursprünglichen Verbindung die offiziellen SNCF-/DB-/Interrail-Verkaufsregelungen und ein datumsbezogenes **Orientierungsdatum** (kein zugesagter Ticketstart). Unter `Prüfung vormerken` kannst du bewusst eine lokale Wiedervorlage erzeugen und später unter `Daten & Fristen` bearbeiten.
+
+Unter **Unterkünfte → Anbieter prüfen** beziehungsweise **Bahn → Eigene Prüfung** kannst du Checkliste, Datum, Beleglink, eigene Notizen und einen beobachteten EUR-Preis lokal und variantenbezogen speichern. Das Dokumentieren ist **keine externe Buchung**. Nur bei aktiver gewählter Unterkunft, Beleglink und vollständiger selbst dokumentierter Prüfung kann ein neuer Preis ausdrücklich als **Planbetrag** übernommen werden; der alte Such-Snapshot bleibt erhalten. Bei Änderung der Personenanzahl wird eine zuvor für andere Gruppengröße dokumentierte Eigenprüfung als veraltet angezeigt.
+
+Drei zusätzliche Barcelona-Suchbeobachtungen (03.–06.09.2027, drei Erwachsene) liegen in `data/provider-checks/booking-barcelona-20261112.json`. Sie werden nur für exakt passende September-Dreiergruppen als alternative Unterkünfte angezeigt und sind nicht automatisch aktiv. Die genaue Tarif-/Zimmerzuordnung, Steuern und Endpreise wurden **nicht** als bestätigter Checkout ausgegeben.
+
+Im **Planungs-Check** und der **Karte** wird sichtbar, dass Barcelonas lokale Fahrplanpakete am 18.06.2027 enden und somit keine minutengenauen September-2027-Verbindungen liefern. Externe Fußweg- und ÖPNV-Planer bleiben über ihre vorhandenen Links nutzbar.
+
+Testbefehle: `npm run test:portable` für Modell/Sicherheit, `node test/portable-browser.mjs` für echte Chrome-Bedienung, `npm test` und `npm run test:browser` für die vollständige Originalabnahme auf dem lokalen Windows-Rechner mit privaten `data/tripsy-*.json`.
+
+Unter **Übersicht → Offizielle Reiseregeln für 2027** findest du jetzt für die jeweilige Reisevariante den Venedig-Zugangsentgelt-Kalender, die veröffentlichten Oeschinensee-Gondelbetriebszeiten, die Mindestalter-/Führerscheinanforderung für SIXT Schweiz (bei der vierköpfigen Seenreise) sowie die Eiffelturm-2027-Tarifwarnung. Jeder Eintrag hat einen konkreten Link zur offiziellen Quelle. Termine sind publizierte Regel-/Saisonangaben, **keine** garantierte Ticket- oder Fahrzeugverfügbarkeit. Preisunbekannt bleibt Preisunbekannt und wird nicht auf 0 € gesetzt.
+
+## Vollständige lokale Tests mit privaten Tripsy-Dateien
+
+Für die frühere vollständige Core-/Browser-Abnahme gibt es jetzt `Pruefen.cmd` (Windows) und `TEST_LOCAL.md`. Das Skript erkennt fehlende private Originaldateien ausdrücklich als **Teilprüfung**, führt sie nur lokal aus und meldet ein fehlgeschlagenes Ergebnis ohne falsche Erfolgsmeldung. Keine Originaldateien werden automatisch nach GitHub übertragen.
+
+## Vollständiger Karten-Explorer und Tagesplan aus allen bisherigen Daten
+
+Im Menü **Karte** gibt es jetzt einen gemeinsamen Karten-Explorer für **alle vier Reisevarianten und ihre jeweiligen Städte**. Hotels/Hostels sind **blau**, Restaurants/Cafés **orange**, Supermärkte/Einkauf **gelb**, Aktivitäten **grün** und Verkehrspunkte **lila**. Suche, Stadt-/Gesamtfilter und eine scrollbare Liste zeigen alle bereits recherchierten Kandidaten, auch wenn präzise Standortkoordinaten noch fehlen. Die Details enthalten die *tatsächlich vorhandenen* Tätigkeits-/Restaurantbeschreibungen, Speisen, Preise, Öffnungszeiten, Unterkünfte, Betten/Küche/Bad/Storno, Quellstatus und anklickbare Anbieterbelege; Unbekanntes bleibt ausdrücklich offen.
+
+**A nach B:** „Als Start“ und „Als Ziel“ an zwei Punkten wählen. **Zu Fuß** nutzt den bereits bestehenden OSRM-/OSM-Router mit echter Geometrie oder gibt einen offenen Wegstatus zurück. **ÖPNV** nutzt vorhandene GTFS-Fahrpläne nur im echten Gültigkeitszeitraum, ansonsten wird auf externe Betreiber-/Navigationslinks verwiesen. Abfahrten/Preise für September 2027 werden nicht aus alten Referenzen erfunden.
+
+**Tagesplan:** Reisetag oben auswählen, Vorschläge ansehen, gewünschte Aktivitäten bewusst in den vorhandenen Tagesplan übernehmen. Das frühere vollständige Forschungs-ZIP wurde nochmals abgeglichen: 21 Ortspakete und 14 optionale klassische September-Tagesideen sind als `data/research-v02/city-coverage-v02.json` und `day-suggestions-v02.json` neu berücksichtigt. Sie enthalten keine eigenständigen Buchungen und verändern keine Tripsy-Originalroute.
+
+Ausführliche Anleitung: `MAP_EXPLORER.md`. Ehrliche Einzelabdeckung pro Reise und Ort: `MAP_DATA_COVERAGE.md`. Aktuelle Auswertung: `npm run report:map` oder `node test/map-coverage.mjs --json`. Die Tests bleiben im Node-24-GitHub-Workflow; private vollständige Tripsy-Dateien müssen weiterhin auf dem Originalrechner separat mit `Pruefen.cmd` geprüft werden.
